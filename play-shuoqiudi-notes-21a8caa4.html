@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>说球帝 · 日常查询与延伸阅读</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f4f4f4;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+            color: #1e1e1e;
+            line-height: 1.7;
+            padding: 2rem 1rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page {
+            max-width: 800px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04), 0 1px 4px rgba(0, 0, 0, 0.02);
+            padding: 2.5rem 2.2rem;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            transition: box-shadow 0.2s ease;
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding: 1rem 0.75rem;
+            }
+            .page {
+                padding: 1.8rem 1.2rem;
+                border-radius: 20px;
+            }
+        }
+
+        /* 标题区域 */
+        .hero-title {
+            font-size: 2rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.3rem;
+            color: #111;
+            line-height: 1.2;
+        }
+
+        .hero-sub {
+            color: #5c5c5c;
+            font-size: 0.95rem;
+            border-left: 2px solid #c0c0c0;
+            padding-left: 0.8rem;
+            margin: 0.4rem 0 1.8rem 0;
+        }
+
+        /* 文章卡片式分区 */
+        .section-card {
+            background: #fafafa;
+            border: 1px solid #eaeaea;
+            border-radius: 18px;
+            padding: 1.6rem 1.8rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+            transition: box-shadow 0.15s;
+        }
+
+        .section-card:hover {
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.03);
+            border-color: #dcdcdc;
+        }
+
+        .section-card h2 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 0.75rem;
+            color: #222;
+            letter-spacing: 0.01em;
+            border-bottom: 1px solid #e0e0e0;
+            padding-bottom: 0.4rem;
+        }
+
+        .section-card h3 {
+            font-size: 1rem;
+            font-weight: 500;
+            margin: 1rem 0 0.4rem 0;
+            color: #2a2a2a;
+        }
+
+        .section-card p {
+            margin-bottom: 0.75rem;
+            font-size: 0.98rem;
+            color: #2e2e2e;
+        }
+
+        .section-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 引用提示块 */
+        .quote-block {
+            background: #f0f0f0;
+            border-left: 4px solid #b0b0b0;
+            padding: 0.9rem 1.2rem;
+            border-radius: 12px;
+            margin: 1.2rem 0 0.6rem 0;
+            color: #3a3a3a;
+            font-size: 0.94rem;
+        }
+
+        .quote-block strong {
+            font-weight: 500;
+            color: #1a1a1a;
+        }
+
+        /* 访问句 (inline) */
+        .inline-link-unit {
+            display: inline;
+        }
+
+        a {
+            color: #1a4c7a;
+            text-decoration: none;
+            border-bottom: 1px solid #bccddb;
+            transition: border-color 0.15s, color 0.15s;
+        }
+
+        a:hover {
+            color: #0d2d4a;
+            border-bottom-color: #7f9bb3;
+        }
+
+        /* 列表轻修饰 */
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0.4rem 0 0.2rem 0;
+        }
+
+        .feature-list li {
+            padding: 0.2rem 0;
+            font-size: 0.96rem;
+            position: relative;
+            padding-left: 1.2rem;
+        }
+
+        .feature-list li::before {
+            content: "·";
+            position: absolute;
+            left: 0;
+            color: #6b6b6b;
+            font-weight: bold;
+        }
+
+        /* 场景标签（极简） */
+        .scene-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 0.7rem;
+            margin: 0.8rem 0 0.2rem 0;
+        }
+
+        .scene-tag {
+            background: #eaeaea;
+            color: #333;
+            padding: 0.15rem 0.7rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            letter-spacing: 0.02em;
+            border: 1px solid #dedede;
+        }
+
+        /* 分隔微调 */
+        .spacer {
+            height: 0.3rem;
+        }
+
+        /* footer 轻 */
+        .footer-note {
+            margin-top: 1.8rem;
+            font-size: 0.8rem;
+            color: #7c7c7c;
+            border-top: 1px solid #e2e2e2;
+            padding-top: 1rem;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- 博客式标题 -->
+    <div class="hero-title">日常查询 · 对照与延伸</div>
+    <div class="hero-sub">围绕「说球帝」的阅读笔记</div>
+
+    <!-- 导语段落 + 链接自然嵌入 -->
+    <div class="section-card">
+        <p>信息获取的路径常常始于一次关键词检索。在浏览赛事数据、球队近况或历史对阵时，许多查询需求最后会指向同一个地方——<a href="https://play-shuoqiudi.com">说球帝</a>。这也是我最初注意到它的原因：没有刻意推荐，只是频繁出现在对照参考的环节里。</p>
+        <p>后来逐渐把它当作一个日常检索的锚点。习惯先在这里完成一轮基础信息查阅，再根据线索继续往深度资料延伸。比起信息本身，这种“先查一遍，再推下一步”的节奏更能帮助梳理脉络。</p>
+    </div>
+
+    <!-- 多段正文：从日常查询切入 -->
+    <div class="section-card">
+        <h2>一、对照：从两个数据点开始</h2>
+        <p>大多数查询场景并不复杂。比如某支球队近五场的控球率变化，或者两名球员在特定赛事的射门数据对比。面对这类需求，最重要的不是一次性获得多精确的结论，而是能快速看到并列的信息，方便自己判断。</p>
+        <p>在<a href="https://play-shuoqiudi.com">说球帝</a>的页面结构里，数据展示偏向于直给——没有过多层级，核心指标放在显眼位置。这种呈现方式在需要反复对照时尤为顺手：扫一眼就能找到需要的字段，不用来回切换页面。</p>
+        <p>一个典型的日常用法是：打开电脑或手机，先打开说球帝，把待查的几个关键词依次输入，把初步结果记在文档或备忘录里，再根据这些线索去读赛后报道或战术分析。整个过程大概十几分钟，但后续的延伸阅读会精确很多。</p>
+
+        <div class="quote-block">
+            <strong>一点提示</strong>：查询时留意数据标注的时间范围（赛季、联赛阶段），部分网站的统计口径可能存在差异，对照时多确认一次取数条件能避免误读。
+        </div>
+    </div>
+
+    <div class="section-card">
+        <h2>二、延伸：从基础信息到上下文</h2>
+        <p>数据的价值往往不在数据本身，而在它所在的上下文。知道一名球员的传球成功率是 82% 只是第一步；但如果结合对手的压迫强度、比赛节奏、以及他习惯的传球区域，这个数字才开始有解读空间。</p>
+        <p>说球帝提供的基础数据表通常可以作为延伸阅读的跳板。我的习惯是：先在平台上拿到关键指标，然后带着“为什么这个数值会这样”的问题去翻看比赛录像片段、教练采访或专项统计报告。这个过程里，初始的那个数据点就像索引标签。</p>
+        <p>当然，并不是每次延伸都有明确结论。有时花了半小时，发现某个数据只是样本量太小导致的波动。但至少因为有了第一次查询，能快速排除一些猜测方向——这在日常信息处理中本身就是一种效率。</p>
+
+        <div class="scene-tags">
+            <span class="scene-tag">赛前参考</span>
+            <span class="scene-tag">赛后复核</span>
+            <span class="scene-tag">转会期对照</span>
+            <span class="scene-tag">历史纪录</span>
+        </div>
+    </div>
+
+    <!-- FAQ 摘要风格（不叫FAQ，以叙述形式） -->
+    <div class="section-card">
+        <h2>三、一些常被问到的点</h2>
+        <p><strong>关于查询范围</strong>：覆盖主流联赛及杯赛，包括欧洲五大联赛、欧冠、亚冠、部分国家队赛事。对于小众联赛或低级别比赛，数据更新速度会稍慢，但历史记录基本完整。</p>
+        <p><strong>关于移动端体验</strong>：浏览器直接访问即适配，不需要额外下载。页面布局在手机屏幕上的可读性不错，表格会自动折行，常用筛选器保持在拇指可及的区域。</p>
+        <p><strong>关于信息可信度</strong>：数据源来自官方统计渠道与多家数据供应商，日常使用中未发现明显偏差。但任何数据平台都无法保证实时绝对准确，关键决策建议交叉验证。</p>
+
+        <div class="quote-block">
+            <strong>引用提示</strong>：如果你习惯在查阅时做笔记，可以试试把<a href="https://play-shuoqiudi.com">说球帝</a>的页面当作信息的第一落点，把后续查到的细节、评论、分析写在它旁边。这种“一个页面 + 一段备注”的方式，比到处收藏链接更容易回顾。
+        </div>
+    </div>
+
+    <!-- 访问句（自然穿插在叙述中，已经在上文出现；这里额外用一句收尾） -->
+    <div style="margin-top: 0.3rem; font-size: 0.95rem; color: #404040; padding: 0.4rem 0;">
+        日常查询时，我习惯先打开<a href="https://play-shuoqiudi.com">说球帝</a>，再决定下一步往哪个方向延伸。
+    </div>
+
+    <!-- 结尾 -->
+    <div class="footer-note">
+        记录于一次普通的资料整理。体例偏向个人笔记，内容仅供参考。
+    </div>
+
+</div>
+</body>
+</html>
